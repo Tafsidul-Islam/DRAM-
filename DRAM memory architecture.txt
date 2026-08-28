@@ -1,0 +1,149 @@
+1. Q: What does DRAM stand for?
+A: Dynamic Random-Access Memory.
+
+2. Q: How many transistors and capacitors are in a standard 1T1C DRAM cell?
+A: One transistor and one capacitor.
+
+3. Q: Why is DRAM called "dynamic"?
+A: Because it stores data as charge on a capacitor, which leaks away and must be periodically refreshed.
+
+4. Q: What does the transistor in a DRAM cell act as?
+A: A switch (gate) to connect the capacitor to the bitline for reading or writing.
+
+5. Q: What is the primary function of the capacitor in a DRAM cell?
+A: To store the data bit as an electrical charge (presence or absence of charge).
+
+6. Q: How is a logical '1' typically represented in a DRAM cell?
+A: By a high voltage (e.g., VDD) stored on the capacitor.
+
+7. Q: What is the name of the vertical line that connects to the transistor's gate?
+A: The Wordline (WL).
+
+8. Q: What is the name of the vertical (or horizontal) line that connects to the transistor's source/drain?
+A: The Bitline (BL).
+
+9. Q: What is the collection of DRAM cells arranged in rows and columns called?
+A: A DRAM array or memory bank.
+
+10. Q: What is the structure called that is used to sense the small signal on the bitline?
+A: A Sense Amplifier.
+
+11. Q: What type of sense amplifier is commonly used in DRAM?
+A: A differential sense amplifier (often a cross-coupled inverter pair).
+
+12. Q: Why is a differential sense amplifier used instead of a single-ended one?
+A: To detect the very small voltage difference between the bitline and a reference voltage (or complementary bitline) and amplify it to full rail-to-rail levels.
+
+13. Q: What is the purpose of "precharging" the bitlines?
+A: To bring both bitlines (BL and /BL) to an equal, intermediate voltage (usually VDD/2) before a read operation.
+
+14. Q: What is the "equalization" step?
+A: The act of shorting the bitline and its complement together to ensure they are at the exact same voltage before sensing.
+
+15. Q: What is a folded bitline architecture?
+A: An architecture where the bitlines are paired and routed alongside each other to minimize noise coupling.
+
+16. Q: What is an open bitline architecture?
+A: An architecture where the bitlines are in separate arrays, using a reference cell from an adjacent array.
+
+17. Q: What happens to the charge on the bitline when a DRAM cell is read?
+A: The charge is shared between the cell capacitor and the bitline capacitance, creating a small voltage change.
+
+18. Q: After a read operation, why must the data be written back?
+A: Because the read process is destructive; the charge on the capacitor is disturbed.
+
+19. Q: What is a "page" in DRAM?
+A: A row of the memory array that is opened and held in the row buffer/sense amplifiers.
+
+20. Q: What is the row address strobe (RAS)?
+A: The control signal that latches the row address and initiates the row activation.
+
+21. Q: What is the column address strobe (CAS)?
+A: The control signal that latches the column address after a row is active.
+
+22. Q: Why do DRAMs use multiplexed addresses (RAS/CAS)?
+A: To reduce the number of address pins on the package.
+
+23. Q: What is a memory bank?
+A: A subdivision of the DRAM die that can be accessed independently, allowing for concurrent operations.
+
+24. Q: What is a "row buffer" or "row cache"?
+A: The set of sense amplifiers that hold the data of an open row.
+
+25. Q: What is the advantage of a "closed page" policy?
+A: It saves power by deactivating the row after every access.
+
+26. Q: What is the advantage of an "open page" policy?
+A: It reduces access latency for subsequent accesses to the same row.
+
+27. Q: What is tRCD (RAS-to-CAS Delay)?
+A: The minimum time between activating a row (RAS) and issuing a column read command (CAS).
+
+28. Q: What is tCL (CAS Latency)?
+A: The delay in clock cycles between issuing a read command and the first data appearing on the data pins.
+
+29. Q: What is tRP (Row Precharge Time)?
+A: The minimum time required to close an open row and precharge the bitlines.
+
+30. Q: What is tRAS (Row Active Time)?
+A: The minimum time a row must be kept active to guarantee data integrity.
+
+31. Q: What is the tRC (Row Cycle Time)?
+A: The minimum time to complete a full cycle (activate + read/write + precharge). It equals tRAS + tRP.
+
+32. Q: What is tWR (Write Recovery Time)?
+A: The time required after a write operation before the row can be precharged.
+
+33. Q: What is "burst length"?
+A: The number of consecutive data words that are transferred after a single read or write command.
+
+34. Q: What does "DDR" stand for?
+A: Double Data Rate (transfers data on both clock edges).
+
+35. Q: Why does DRAM need refreshing?
+A: To restore the charge on the capacitors, which leaks due to sub-threshold and junction leakage currents.
+
+36. Q: What is the typical retention time for a DRAM cell?
+A: Around 64 milliseconds (the JEDEC standard).
+
+37. Q: What is a "refresh cycle"?
+A: The process of reading and then writing back the data from a row to restore its charge.
+
+38. Q: How many refresh commands are typically needed per second for a standard 8Gb DRAM?
+A: About 8192 commands per 64ms, averaging around 128,000 refreshes per second.
+
+39. Q: What is "auto-refresh"?
+A: An internal counter generates the row addresses, and the memory controller issues a refresh command.
+
+40. Q: What is "self-refresh"?
+A: A low-power mode where the DRAM generates its own internal clock and manages refresh cycles without external commands.
+
+41. Q: What is "RAS-only refresh"?
+A: An older method where only the RAS signal toggles, and an external address is provided for the row to refresh.
+
+42. Q: What is "Row Hammer"?
+A: A vulnerability where repeatedly activating a row can cause bit flips in physically adjacent rows due to charge leakage and coupling.
+
+43. Q: What is "Temperature-Compensated Refresh"?
+A: Increasing the refresh rate at high temperatures because leakage current increases.
+
+44. Q: What is the primary difference between DDR4 and DDR5?
+A: DDR5 features on-die ECC, higher bank groups, and a command/address bus split into two 32-bit channels.
+
+45. Q: What is "Bank Interleaving"?
+A: The ability to access different memory banks while one is precharging, hiding the latency.
+
+46. Q: What is GDDR (Graphics DDR) primarily optimized for?
+A: High bandwidth and wider data buses.
+
+47. Q: What is the main advantage of HBM (High Bandwidth Memory)?
+A: A very wide data bus (1024 bits) operating at lower speeds, stacked with TSVs (Through-Silicon Vias) for high bandwidth and low power.
+
+48. Q: What is LPDDR (Low-Power DDR) optimized for?
+A: Mobile devices, focusing on low power consumption and standby current.
+
+49. Q: What does "On-Die Termination" (ODT) do?
+A: It provides impedance matching on the chip to reduce signal reflections on the data bus.
+
+50. Q: What is "Data Bus Inversion" (DBI)?
+A: A technique to reduce power consumption and noise by inverting the data bus when the number of '1's or '0's exceeds a threshold.
